@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Serverless Image Resizer</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>🖼️ Serverless Image Resizer</h1>
+
+        <p>
+            Upload an image and automatically resize it using
+            <strong>AWS Lambda + Amazon S3</strong>
+        </p>
+
+    </div>
+
+
+    <!-- UPLOAD CARD -->
+
+    <div class="upload-card">
+
+        <div id="dropArea" class="drop-area">
+
+            <input
+                type="file"
+                id="file"
+                accept="image/*"
+                hidden
+            >
+
+            <img
+                src="https://cdn-icons-png.flaticon.com/512/685/685655.png"
+                class="upload-icon"
+            >
+
+            <h2>Drag & Drop Image Here</h2>
+
+            <p>OR</p>
+
+            <button
+                id="chooseBtn"
+                class="choose-btn">
+
+                Choose Image
+
+            </button>
+
+        </div>
+
+        <!-- Quality Selector -->
+        <div class="quality-selector">
+            <label for="qualitySelect">Resize Quality:</label>
+            <select id="qualitySelect">
+                <option value="low">Low (Small)</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High (Large)</option>
+            </select>
+        </div>
+
+        <button
+            id="uploadBtn"
+            class="upload-btn">
+
+            Upload Image
+
+        </button>
+
+        <div
+            id="loader"
+            class="loader">
+
+        </div>
+
+        <h3 id="status"></h3>
+
+    </div>
+
+
+    <!-- IMAGE PREVIEW -->
+
+    <div class="preview-section">
+
+        <!-- ORIGINAL -->
+
+        <div class="card">
+
+            <h2>Original Image</h2>
+
+            <img
+                id="original"
+                style="display:none;"
+            >
+
+            <table>
+
+                <tr>
+
+                    <td><strong>Name</strong></td>
+
+                    <td id="originalName">-</td>
+
+                </tr>
+
+                <tr>
+
+                    <td><strong>Size</strong></td>
+
+                    <td id="originalSize">-</td>
+
+                </tr>
+
+                <tr>
+
+                    <td><strong>Resolution</strong></td>
+
+                    <td id="originalDimension">-</td>
+
+                </tr>
+
+            </table>
+
+        </div>
+
+
+        <!-- RESIZED -->
+
+        <div class="card">
+
+            <h2>Resized Image</h2>
+
+            <img
+                id="resized"
+                style="display:none;"
+            >
+
+            <table>
+
+                <tr>
+
+                    <td><strong>Name</strong></td>
+
+                    <td id="resizedName">-</td>
+
+                </tr>
+
+                <tr>
+
+                    <td><strong>Size</strong></td>
+
+                    <td id="resizedSize">-</td>
+
+                </tr>
+
+                <tr>
+
+                    <td><strong>Resolution</strong></td>
+
+                    <td id="resizedDimension">-</td>
+
+                </tr>
+
+                <tr>
+
+                    <td><strong>Compression</strong></td>
+
+                    <td id="compression">-</td>
+
+                </tr>
+
+            </table>
+
+            <a
+                id="downloadBtn"
+                download
+                style="display:none;">
+
+                <button class="download-btn">
+
+                    ⬇ Download Resized Image
+
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
